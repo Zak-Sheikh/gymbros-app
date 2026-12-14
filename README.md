@@ -1,70 +1,80 @@
 # GymBros 🏋️‍♂️
 
-**GymBros** is a native iOS fitness app built with Swift and SwiftUI. It helps users discover and save personalized gym workouts by tapping on different parts of an interactive human body diagram. The app is designed for simplicity, motivation, and tracking — perfect for gym-goers who want focused, visual workout guidance.
+**GymBros** is a native iOS app built with Swift and SwiftUI for exploring and saving gym workouts. Tap a muscle group on an interactive human body diagram, browse workouts for it, and save the ones you want to a persistent "My Workouts" list.
 
-> ⚠️ Work in progress — additional features, backend integration, and UI polish still in development.
+> ⚠️ Work in progress. A backend with user accounts and custom workout plans is the next major milestone.
+
+
+---
+
+## 📸 Screenshots
+
+<p>
+  <img src="screenshots/body.png" width="170" alt="Body diagram">
+  <img src="screenshots/list.png" width="170" alt="Workout list">
+  <img src="screenshots/detail.png" width="170" alt="Workout detail">
+  <img src="screenshots/saved.png" width="170" alt="My Workouts">
+</p>
 
 ---
 
 ## 📱 Features
 
-- 🔍 **Body-Part Based Workout Selection**  
-  Tap on the human body diagram to choose a muscle group (shoulders, chest, arms, etc.).
-
-- 📋 **Curated Workout Lists**  
-  View detailed workouts with:
-  - Image or video demo  
-  - Muscle group targeting  
-  - Suggested reps  
-  - "Save" or "Unsave" toggle
-
-- 💾 **My Workouts Tab**  
-  - Saved workouts persist across sessions using `UserDefaults`
-  - View, open, or delete workouts with a swipe gesture
-
-- 🧭 **User Navigation**  
-  - `WorkoutListView`, `WorkoutDetailView`, and `MyWorkoutsView` built with SwiftUI navigation patterns
-  - Clean transitions and reusable components
+- 🔍 **Body-part workout selection:** tap the body diagram to choose a muscle group (shoulders, chest, arms, etc.).
+- 📋 **Workout lists and detail views:** each workout shows an image or video demo, the muscle group it targets, suggested reps, and a Save/Unsave toggle.
+- 💾 **My Workouts tab:** saved workouts persist across launches using `UserDefaults`. Open them or swipe to delete.
+- 🧭 **SwiftUI navigation:** `WorkoutListView`, `WorkoutDetailView`, and `MyWorkoutsView` built from reusable components.
 
 ---
 
 ## 🛠 Tech Stack
 
-- **Language:** Swift  
-- **Framework:** SwiftUI  
-- **Storage:** UserDefaults  
-- **Platform:** iOS (Xcode project)
+| | |
+|---|---|
+| **Language** | Swift |
+| **UI** | SwiftUI |
+| **Persistence** | `UserDefaults` |
+| **Tooling** | Xcode, iOS 15+ recommended |
 
 ---
 
-## 🧪 In Progress & Planned Features
+## 🏗 Architecture
 
-- ✅ Interactive body diagram & workout detail views  
-- ✅ Save and delete workouts (persistence)  
-- 🟡 Expand media support (YouTube previews or gifs)  
-- 🟡 Add more muscle groups and workout content  
-- 🟡 Build a backend to store user accounts and custom plans  
-- 🟡 Add social features or daily reminders  
-- 🟡 Dark mode and visual polish  
+- **Views:** `WorkoutListView`, `WorkoutDetailView`, and `MyWorkoutsView` are separate SwiftUI views connected through SwiftUI navigation.
+- **Data:** workouts are modeled in Swift and the user's saved set is stored in `UserDefaults`, so it survives app restarts.
+- **Design docs:** planning and interface notes live in [`docs/`](docs/).
+
+<!-- Add 2-3 lines here: how your Workout model is defined, how it's encoded/decoded for UserDefaults, where the workout content comes from (hard-coded / JSON file), and any pattern you used (e.g. MVVM, @State / @StateObject / @EnvironmentObject). -->
 
 ---
 
-## 📸 Screenshots 
+## 🧗 Challenges & What I Learned
 
-| Body Diagram | Workout List | Workout Detail | My Workouts |
-|--------------|--------------|----------------|-------------|
-| ![](screenshots/body.png) | ![](screenshots/list.png) | ![](screenshots/detail.png) | ![](screenshots/saved.png) |
+<!-- Write 2-4 sentences in your own words. Good topics: how you made the body diagram tappable (overlay shapes? hit areas?), how you kept saved state in sync across views, or what you'd do differently. This is the section interviewers read. -->
 
+---
 
+## 🗺 Roadmap
+
+- [x] Interactive body diagram and workout detail views
+- [x] Save and delete workouts with persistence
+- [ ] **Backend:** REST API with user accounts, auth, and custom workout plans (in planning)
+- [ ] Expand media support (YouTube previews or GIFs)
+- [ ] More muscle groups and workout content
+- [ ] Daily reminders and social features
+- [ ] Dark mode and visual polish
 
 ---
 
 ## 🧭 Getting Started
 
-1. Clone this repo:  
-   `git clone https://github.com/zaksheikh/gymbros-app.git`
-2. Open `GymBros.xcodeproj` in Xcode  
-3. Run on iOS Simulator or physical device (iOS 15+ recommended)
+1. Clone the repo:
+   ```bash
+   git clone https://github.com/Zak-Sheikh/gymbros-app.git
+   cd gymbros-app/GymBros
+   ```
+2. Open `GymBros.xcodeproj` in Xcode.
+3. Select an iOS Simulator (or a connected device) and press **Run**.
 
 ---
 
@@ -72,38 +82,34 @@
 
 ```
 gymbros-app/
-├── GymBros/ # Main Xcode project folder
-│ ├── GymBros.xcodeproj # Xcode project file
-│ ├── GymBros/ # Source files (Views, Models, Assets)
-│ ├── GymBrosTests/ # Unit tests
-│ └── GymBrosUITests/ # UI tests
-├── README.md # Project overview and documentation
-├── docs/ # Planning and design documents
-│ ├── GBFunctions.md
-│ ├── GBInteractions.md
-│ ├── GBInterface.md
-│ ├── GBScenarios.md
-│ ├── GBinterface.png
-│ └── GBinterface3.png
-├── screenshots/ # App screenshots used in README
-│ ├── BodyFront.png
-│ ├── body.png
-│ ├── detail.png
-│ ├── list.png
-│ └── saved.png
+├── GymBros/
+│   ├── GymBros.xcodeproj
+│   ├── GymBros/            # Source files (views, models, assets)
+│   ├── GymBrosTests/       # Unit tests
+│   └── GymBrosUITests/     # UI tests
+├── docs/                   # Planning and design documents
+│   ├── GBFunctions.md
+│   ├── GBInteractions.md
+│   ├── GBInterface.md
+│   ├── GBScenarios.md
+│   ├── GBinterface.png
+│   └── GBinterface3.png
+├── screenshots/            # Images used in this README
+├── LICENSE
+└── README.md
 ```
 
 ---
 
-## 📌 About the Developer
+## 📄 License
 
-**Zak Sheikh**  
-Aspiring software engineer passionate about fitness tech, mobile UX, and building tools that help people stay consistent.  
-- [LinkedIn](https://www.linkedin.com/in/zak-sheikh-1535412aa)  
-- Email: zaksheikh45@gmail.com
+See [LICENSE](LICENSE).
 
+---
 
+## 👤 About
 
+Built by **Zak Sheikh**, a software developer interested in mobile UX and fitness tech.
 
-
-
+- [LinkedIn](https://www.linkedin.com/in/zak-sheikh-1535412aa)
+- zaksheikh45@gmail.com
